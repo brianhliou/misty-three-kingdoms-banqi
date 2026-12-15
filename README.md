@@ -109,6 +109,21 @@ cargo run --release --example play -- --seat red --seed 1
 
 Add `--chance-mix` to enable ChanceMix and `--eval-file <path>` to load a net.
 
+### Browser build
+
+`three-kingdoms-banqi-wasm` is the WebAssembly build behind Mistboard's in-browser
+analysis panel:
+
+```sh
+wasm-pack build three-kingdoms-banqi-wasm --target web --release --out-dir pkg
+```
+
+It exports `analyze(fen, nodes, multipv)` and a doubling-budget `AnalysisSession` over
+the engine FEN (an optional `moves ...` suffix replays quiet plies), searching the
+shipped level with ChanceMix on. `wasm32-unknown-unknown` has no clock, so `engine.rs`
+stubs `Instant` there and the browser searches by node budget only. Evaluation is
+classical until the host passes a net's bytes to `set_net` (`clear_net` goes back).
+
 ## UCI protocol
 
 A UCI subset, one process per request or a long-running session. The engine never sees a covered

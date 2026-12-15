@@ -1,0 +1,18 @@
+[package]
+name = "three-kingdoms-banqi-wasm"
+version = "0.1.0"
+edition = "2021"
+authors = ["Brian Liou"]
+description = "MistyThreeKingdomsBanqi: WebAssembly build of the Three Kingdoms banqi engine for Mistboard's in-browser analysis panel."
+license = "MIT"
+publish = false
+
+# Build with: `wasm-pack build three-kingdoms-banqi-wasm --target web --release --out-dir pkg`.
+# The engine crate has no dependencies, so the only addition here is wasm-bindgen.
+[lib]
+name = "three_kingdoms_banqi_wasm"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+three_kingdoms_banqi_rust = { path = "../three_kingdoms_banqi_rust" }
+wasm-bindgen = "0.2"

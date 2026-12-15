@@ -15,7 +15,25 @@
 
 use std::collections::HashMap;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+#[cfg(not(target_arch = "wasm32"))]
+use std::time::Instant;
+
+/// `wasm32-unknown-unknown` has no clock (`std::time::Instant::now` panics
+/// there), so the browser build searches by node budget only and a time limit
+/// never fires.
+#[cfg(target_arch = "wasm32")]
+#[derive(Clone, Copy, Debug)]
+struct Instant;
+#[cfg(target_arch = "wasm32")]
+impl Instant {
+    fn now() -> Self {
+        Instant
+    }
+    fn elapsed(&self) -> Duration {
+        Duration::ZERO
+    }
+}
 
 use crate::{
     board_dests, code_color, code_role, is_piece, Move, PositionKey, State, Status, NSQ, POINTS,
